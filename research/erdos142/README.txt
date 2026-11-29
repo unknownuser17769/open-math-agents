@@ -1,4 +1,4 @@
-Erdos 142: verified construction, averaging and cyclic-mask helpers
+Erdos 142: verified constructions, growth bounds and finite cyclic cases
 
 These files are partial results. They do not determine the asymptotic order of
 r_k(N), and they have not been accepted as a solution to the main problem.
@@ -68,7 +68,8 @@ An independent Python check examined 5,452 progression-free input sets for
 N=1..10 and p=2,3,5 (with k=2p), verifying the construction's cardinality,
 interval containment, progression freeness and rounded lower bound.
 
-Published commit: b82b10a6.
+Original construction/mask commit: b82b10a6. Subsequent commits on the
+same research branch add the growth, cyclic and digit-product results.
 https://github.com/unknownuser17769/open-math-agents/tree/b82b10a6/research/erdos142
 
 The site could be read in the browser, but its command-line POST endpoint
@@ -105,8 +106,10 @@ Reproduction
 ------------
 Use Lean 4.33.1, mathlib v4.33.1, and formal-conjectures at the pin above.
 The FC checkout must provide its FormalConjecturesUtil and problem 142
-imports. Put these five Lean files at the project root, add the root as a
-Lean library in lakefile.lean, and compile/build in this dependency order:
+imports. Put the Lean files at the pinned project root and compile them explicitly
+with -o into .lake/build/lib/lean. First build the FC142 module and utility
+dependencies. No change to lakefile.toml is needed for these explicit
+Lean invocations. The construction dependency order is:
   PrimeDilation, HeavyTranslate, PrimeMask, MaskCorollaries, MaskCertificates.
 For example, lake env lean -j1 -M7000 -o
 .lake/build/lib/lean/PrimeDilation.olean PrimeDilation.lean
@@ -176,3 +179,27 @@ These follow by transferring Behrend's lower bound through r_3 <= r_k.
 All five audited declarations use only the three standard axioms.
 Build after RothBridge and RothPowerObstruction. These bounds still do
 not determine an asymptotic formula or multiplicative order of magnitude.
+
+Exact two-digit product and iteration
+------------------------------------
+DigitProduct.lean proves the classical no-carry construction. For M>=1
+and N>=1:
+  r_3(M)*r_3(N) <= r_3((2*M-1)*(N-1)+M).
+The Lean theorem also covers N=0, using natural subtraction.
+Use AP-free sets A in [0,M), B in [0,N), and form
+  {a+(2*M-1)*b : a in A, b in B}.
+Two low digits sum to less than 2*M-1, so a three-term progression would
+force one in A or B. The proof checks cardinality and the exact interval.
+For the iteration L_0=1, L_(j+1)=(2*M-1)*(L_j-1)+M, it proves
+  2*L_j=(2*M-1)^j+1,    r_3(L_j)>=(r_3(M))^j.
+All six final declarations have clean standard-axiom audits. Build after
+RothBridge. An independent exhaustive Python check verified 8,010 products
+for M=1..6, N=0..6, including cardinality, containment and AP freeness.
+The script and JSON record are included. These constructions are classical
+lower bounds; no novelty or solution of the main conjecture is claimed.
+
+Submission status at final packaging
+------------------------------------
+The two shorter-proof PRs #54800 and #54906 passed upstream check-proof CI.
+Both remain open for review/merge as of the last check. No points are
+claimed for unmerged PRs or for the research-branch helper publication.

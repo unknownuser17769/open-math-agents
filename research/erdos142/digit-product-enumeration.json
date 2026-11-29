@@ -1,0 +1,16 @@
+{
+  "checked_products": 8010,
+  "M_range": [
+    1,
+    6
+  ],
+  "N_range": [
+    0,
+    6
+  ],
+  "properties": [
+    "cardinality",
+    "exact occupied interval bound",
+    "three-term AP freeness"
+  ]
+}

@@ -19,5 +19,5 @@ while remaining:
 result={'modulus':p,'progression_patterns':len(patterns),'tested_six_sets':six_count,
  'free_five_sets':len(fives),'affine_orbits_of_free_five_sets':orbits,
  'method':'Exhaustive Python arithmetic, separate from Lean kernel certification.'}
-Path('work/event/cyclic17-enumeration.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
+Path(__file__).with_name('cyclic17-enumeration.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
 print(json.dumps(result))
