@@ -146,3 +146,33 @@ Build the three new files in this order after PrimeDilation:
 Build each predecessor with -o to its matching .olean in the Lean output
 folder before compiling files which import it. They use the same Lean,
 mathlib and formal-conjectures pin specified above.
+
+Sharp cyclic-three-term result at modulus 17
+------------------------------------------
+Cyclic17Pairs.lean contains 78 finite kernel certificates. Together with
+Cyclic17Certificates.lean, these show that every ordered six-element
+subset of ZMod 17 contains a nonconstant three-term progression.
+Cyclic17.lean proves that the sharp maximum cardinality of a subset of
+ZMod 17 avoiding such progressions is FIVE, witnessed by {0,1,3,7,8}.
+All final dependencies are confined to the three standard axioms.
+Build in this order: Cyclic17Pairs, Cyclic17Certificates, Cyclic17.
+This establishes optimality of the size-five mask used for p=17,m=3;
+it does not establish optimality for other masks or solve the main problem.
+
+Independent exhaustive Python cross-check (check_cyclic17.py): all 12,376
+six-element subsets fail; precisely 272 five-element subsets pass. All
+272 are affine transforms of the displayed witness. The affine-orbit
+CLASSIFICATION is computational only; the maximum and witness are the
+Lean-certified conclusions. The JSON record is included separately.
+
+Growth for every length k >= 3
+-----------------------------
+Erdos142GeneralGrowth.lean proves monotonicity in progression length,
+r_k(N)<=N, and the following classical consequences for each fixed k>=3:
+  * for every real b<1, eventually N^b <= r_k(N);
+  * log(r_k(N))/log N tends to 1;
+  * for every real a<1, r_k(N) is NOT O(N^a).
+These follow by transferring Behrend's lower bound through r_3 <= r_k.
+All five audited declarations use only the three standard axioms.
+Build after RothBridge and RothPowerObstruction. These bounds still do
+not determine an asymptotic formula or multiplicative order of magnitude.

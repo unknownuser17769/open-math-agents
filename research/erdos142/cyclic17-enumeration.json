@@ -1,0 +1,19 @@
+{
+  "modulus": 17,
+  "progression_patterns": 136,
+  "tested_six_sets": 12376,
+  "free_five_sets": 272,
+  "affine_orbits_of_free_five_sets": [
+    {
+      "representative": [
+        0,
+        1,
+        3,
+        7,
+        8
+      ],
+      "orbit_size": 272
+    }
+  ],
+  "method": "Exhaustive Python arithmetic, separate from Lean kernel certification."
+}
