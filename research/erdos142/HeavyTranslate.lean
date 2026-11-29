@@ -6,14 +6,15 @@ namespace Erdos142PrimePartialCycle
 
 open Finset
 
-theorem exists_heavy_translate {G : Type*} [AddCommGroup G] [Fintype G] [DecidableEq G]
-    (A : Finset ℕ) (f : ℕ → G) (T : Finset G) :
+theorem exists_heavy_translate {α G : Type*} [DecidableEq α]
+    [AddCommGroup G] [Fintype G] [DecidableEq G]
+    (A : Finset α) (f : α → G) (T : Finset G) :
     ∃ t : G, T.card * A.card ≤ Fintype.card G * (A.filter fun x => f x + t ∈ T).card := by
   classical
   let S := A ×ˢ T
   have hg : 0 < Fintype.card G := Fintype.card_pos_iff.mpr ⟨0⟩
   obtain ⟨t, ht, h⟩ := exists_le_card_fiber_of_nsmul_le_card_of_maps_to
-    (s := S) (t := univ) (f := fun q : ℕ × G => q.2 - f q.1)
+    (s := S) (t := univ) (f := fun q : α × G => q.2 - f q.1)
     (b := (S.card : ℚ) / Fintype.card G) (fun _ _ => mem_univ _) univ_nonempty (by
       simp only [card_univ, nsmul_eq_mul]
       have hne : (Fintype.card G : ℚ) ≠ 0 := by exact_mod_cast hg.ne'
@@ -48,6 +49,13 @@ theorem exists_heavy_translate {G : Type*} [AddCommGroup G] [Fintype G] [Decidab
   have hh' : A.card * T.card ≤ (A.filter fun x => f x + t ∈ T).card * Fintype.card G := by
     exact_mod_cast hh
   nlinarith
+
+theorem exists_heavy_modular_mask (A : Finset ℕ) {p : ℕ} (hp : 0 < p)
+    (T : Finset (ZMod p)) :
+    ∃ t : ZMod p, T.card * A.card ≤
+      p * (A.filter fun x : ℕ => (x : ZMod p) + t ∈ T).card := by
+  letI : NeZero p := ⟨hp.ne'⟩
+  simpa using exists_heavy_translate A (fun x : ℕ => (x : ZMod p)) T
 
 end Erdos142PrimePartialCycle
 
